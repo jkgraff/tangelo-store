@@ -3,1118 +3,872 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TANGELO — Pack Pareja Deportivo Chompa Hoodie + Jogger</title>
-  <!-- Favicon integrado en código (SVG) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='36' r='22' fill='%23E07A47'/%3E%3Ccircle cx='32' cy='36' r='18' fill='none' stroke='%23FFFFFF' stroke-width='2.5'/%3E%3Cg stroke='%23FFFFFF' stroke-width='2.2'%3E%3Cline x1='32' y1='18' x2='32' y2='54'/%3E%3Cline x1='14' y1='36' x2='50' y2='36'/%3E%3Cline x1='19' y1='23' x2='45' y2='49'/%3E%3Cline x1='45' y1='23' x2='19' y2='49'/%3E%3C/g%3E%3Cpath d='M32 14 C34 8, 41 6, 46 8 C42 13, 36 15, 32 14 Z' fill='%236B705C'/%3E%3C/svg%3E" />
+  <title>TNGLO · Tangelo — Catálogo Mayorista 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --bg: #F4F1EA;
-      --surface: #FFFFFF;
-      --surface-alt: #EAE6DC;
-      --ink: #141414;
-      --ink-muted: #57534E;
-      --border: #D9D4C8;
-      --dark: #151515;
-      --dark-card: #222222;
-      --accent: #D97240;
-      --accent-hover: #BF5E2E;
-      --brand-orange: #D97240;
-      --brand-olive: #6B7055;
-      --radius: 14px;
+      --bg: #0c0c0d;
+      --surface: #141416;
+      --card: #1a1a1d;
+      --accent: #e8622a;
+      --accent-soft: #ff8c52;
+      --crimson: #c81e2b;
+      --cream: #f5f2eb;
+      --muted: #9ca3af;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--cream);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #E8E4DA;
-      color: var(--ink);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .page-shell {
-      max-width: 480px;
-      margin: 0 auto;
-      background: var(--bg);
-      min-height: 100vh;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
       overflow-x: hidden;
     }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(244, 241, 234, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 18px;
-    }
-    .icon-btn {
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px;
-    }
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      color: var(--ink);
-    }
-    .logo-header-svg {
-      height: 28px;
-      width: auto;
-      display: block;
-    }
-    .logo-hero-wrap {
-      display: flex;
-      justify-content: center;
-      margin: 0 auto 12px;
-    }
-    .logo-hero-svg {
-      width: 118px;
-      height: auto;
-      display: block;
-    }
-    .logo-footer-wrap {
-      display: flex;
-      justify-content: center;
-      margin: 0 auto 14px;
-    }
-    .logo-footer-svg {
-      width: 132px;
-      height: auto;
-      display: block;
-    }
-    .topbar {
-      background: #EAE5D9;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      padding: 7px 12px;
-      text-transform: uppercase;
-      color: #2B2A27;
-    }
-
-    .drawer {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.45);
-      z-index: 60;
-      justify-content: flex-start;
-    }
-    .drawer.open { display: flex; }
-    .drawer-panel {
-      width: 280px;
-      max-width: 82vw;
-      background: var(--bg);
-      height: 100%;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .drawer-panel a {
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 16px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-pad { padding: 34px 18px; }
-    .display-title {
-      font-family: 'Oswald', sans-serif;
-      font-weight: 700;
-      text-transform: uppercase;
-      line-height: 1.02;
-      letter-spacing: 0.01em;
-    }
-    .eyebrow {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .hero {
-      padding: 22px 18px 28px;
-      text-align: center;
-    }
-    .hero h1 { font-size: 40px; margin-bottom: 6px; }
-    .hero-sub {
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-    .hero-fabric {
-      font-size: 14px;
-      color: var(--ink-muted);
-      margin: 4px 0 14px;
-    }
-    .price-pill {
-      display: inline-block;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
+    .font-display {
+      font-family: 'Anton', Impact, sans-serif;
       letter-spacing: 0.02em;
     }
-    .hero-meta {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin: 8px 0 18px;
+    .glass {
+      background: rgba(20, 20, 22, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
-
-    /* Photo frames (auto-show img if file exists in same folder) */
-    .photo-frame {
-      position: relative;
-      width: 100%;
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: linear-gradient(155deg, #E2DDD2 0%, #CFC8B9 100%);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #5C574E;
+    .glass-light {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .poster-grid {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
     }
-    .photo-hero { aspect-ratio: 4 / 5; }
-    .photo-macro {
-      aspect-ratio: 16 / 9;
-      background:
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 2px, transparent 2px, transparent 6px),
-        linear-gradient(135deg, #DFD8CA 0%, #C7BEAC 50%, #D9D1C2 100%);
-    }
-    .photo-label {
-      text-align: center;
-      padding: 16px;
-      font-size: 12px;
-      font-weight: 500;
-    }
-    .photo-label strong {
-      display: block;
-      font-size: 13px;
-      color: #2B2A27;
-      margin-bottom: 4px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .steps {
-      text-align: left;
-      margin: 20px auto 18px;
-      max-width: 340px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .step-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13.5px;
-      color: #2B2A27;
-    }
-    .step-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      border: none;
-      border-radius: 10px;
-      padding: 14px 18px;
-      font-size: 13.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-dark { background: var(--dark); color: #FFFFFF; }
-    .btn-dark:hover { background: #2A2A2A; }
-    .btn-accent { background: var(--accent); color: #141414; }
-    .btn-accent:hover { background: var(--accent-hover); }
-
-    .cta-note {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      margin-top: 8px;
-    }
-
-    .divider { border: 0; border-top: 1px solid var(--border); }
-    .features-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 18px;
-    }
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 12px;
-    }
-    .feature-icon {
-      width: 28px;
-      height: 28px;
-      margin-bottom: 8px;
-      color: var(--ink);
-    }
-    .feature-card h3 {
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-    .feature-card p {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      line-height: 1.35;
-    }
-
-    .dark-section {
-      background: var(--dark);
-      color: #FFFFFF;
-      padding: 36px 18px;
-    }
-    .dark-section .sub {
-      color: #B8B4AC;
-      font-size: 13px;
-      text-align: center;
-      margin-top: 4px;
-    }
-    .target-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 16px;
-      background: #232323;
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid #353535;
-    }
-    .target-tab {
-      background: transparent;
-      border: none;
-      color: #CFCBC2;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 9px 8px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .target-tab.active {
-      background: var(--accent);
-      color: #141414;
-    }
-    .colors-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 18px;
-    }
-    .color-card {
-      background: transparent;
-      border: 2px solid transparent;
-      border-radius: 10px;
-      padding: 4px;
-      cursor: pointer;
-      text-align: center;
-      transition: border-color 0.2s ease, transform 0.15s ease;
-    }
-    .color-card.active { border-color: var(--accent); }
-    .color-swatch-box {
-      aspect-ratio: 1 / 1.05;
-      border-radius: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 7px;
-      position: relative;
-      overflow: hidden;
-    }
-    .hoodie-mini {
-      width: 58%;
-      height: 58%;
-      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.22));
-    }
-    .color-name {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #F4F1EA;
-    }
-    .color-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      margin: 5px auto 0;
-      border: 1.5px solid rgba(255,255,255,0.65);
-    }
-
-    .config-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-top: 18px;
-      text-align: left;
-    }
-    .pack-block {
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    .pack-block:last-of-type {
-      padding-bottom: 0;
-      margin-bottom: 12px;
-      border-bottom: none;
-    }
-    .pack-block-title {
-      font-family: 'Oswald', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .pack-badge {
-      font-family: 'Inter', sans-serif;
-      font-size: 10.5px;
-      font-weight: 600;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 3px 8px;
-      border-radius: 999px;
-      text-transform: none;
-      letter-spacing: 0;
-    }
-    .config-row { margin-bottom: 10px; }
-    .config-row:last-child { margin-bottom: 0; }
-    .config-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .pill-group {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .opt-btn {
-      flex: 1;
-      min-width: 48px;
-      padding: 8px 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .opt-btn.active {
-      background: var(--ink);
-      color: #FFFFFF;
-      border-color: var(--ink);
-    }
-    .mini-swatches {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .mini-swatch {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(0,0,0,0.2);
-      cursor: pointer;
-      padding: 0;
-      transition: transform 0.15s ease, outline-color 0.15s ease;
-    }
-    .mini-swatch.active {
-      outline: 2.5px solid var(--ink);
+    .swatch-active {
+      outline: 2px solid #fff;
       outline-offset: 2px;
-      transform: scale(1.06);
     }
-    .pack-summary {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12px;
-      color: var(--ink);
-      line-height: 1.45;
+    @keyframes slideIn {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
     }
-
-    .fit-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 18px;
-    }
-    .fit-card { position: relative; }
-    .fit-tag {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      background: rgba(244, 241, 234, 0.92);
-      color: var(--ink);
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-
-    .size-table-wrap {
-      overflow-x: auto;
-      margin-top: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-      text-align: center;
-    }
-    th {
-      background: var(--surface-alt);
-      font-weight: 700;
-      padding: 10px 6px;
-      border-bottom: 1px solid var(--border);
-      font-size: 11.5px;
-    }
-    td {
-      padding: 9px 6px;
-      border-bottom: 1px solid var(--border);
-    }
-    tr:last-child td { border-bottom: none; }
-    .size-note {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      text-align: center;
-      margin-top: 10px;
-    }
-
-    .faq-item {
-      border-bottom: 1px solid var(--border);
-    }
-    .faq-q {
-      width: 100%;
-      background: none;
-      border: none;
-      padding: 15px 4px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink);
-      cursor: pointer;
-      text-align: left;
-    }
-    .faq-a {
-      display: none;
-      padding: 0 4px 14px;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      line-height: 1.5;
-    }
-    .faq-item.open .faq-a { display: block; }
-    .faq-item.open .faq-plus { transform: rotate(45deg); }
-    .faq-plus {
-      font-size: 18px;
-      font-weight: 400;
-      transition: transform 0.2s ease;
-    }
-
-    .reviews-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .review-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 11.5px;
-    }
-    .review-stars { color: #D49B1A; font-size: 11px; margin-bottom: 4px; }
-    .review-author { font-weight: 700; margin-top: 6px; font-size: 11px; color: var(--ink-muted); }
-
-    .checkout-box {
-      background: var(--dark);
-      color: #FFFFFF;
-      padding: 32px 18px 26px;
-      text-align: center;
-    }
-    .checkout-price {
-      font-family: 'Oswald', sans-serif;
-      font-size: 38px;
-      font-weight: 700;
-      margin: 6px 0 4px;
-    }
-    .perks {
-      list-style: none;
-      margin: 14px 0 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 12.5px;
-      color: #E2DED5;
-    }
-    .footer-meta {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid #2F2F2F;
-      font-size: 11px;
-      color: #9E9A91;
+    .drawer-anim {
+      animation: slideIn 0.25s ease-out forwards;
     }
   </style>
 </head>
-<body>
+<body class="antialiased selection:bg-[#e8622a] selection:text-white">
 
-  <!-- Mobile Drawer -->
-  <div class="drawer" id="drawer" onclick="if(event.target===this) toggleMenu()">
-    <div class="drawer-panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span class="logo" aria-label="TANGELO">
-          <!-- TANGELO Wordmark Compacto -->
-          <svg class="logo-header-svg" viewBox="0 0 176 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <text x="14" y="31" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="500" letter-spacing="4.5" fill="currentColor">TANGEL</text>
-            <g transform="translate(152, 22.5)">
-              <circle cx="0" cy="0" r="10.2" stroke="currentColor" stroke-width="1.7"/>
-              <circle cx="0" cy="0" r="7.8" fill="#D97240"/>
-              <g stroke="#F4F1EA" stroke-width="1.2">
-                <line x1="0" y1="-7.8" x2="0" y2="7.8"/>
-                <line x1="-7.8" y1="0" x2="7.8" y2="0"/>
-                <line x1="-5.5" y1="-5.5" x2="5.5" y2="5.5"/>
-                <line x1="5.5" y1="-5.5" x2="-5.5" y2="5.5"/>
-              </g>
-              <path d="M-0.8 -10.2 C-2.5 -15, -7 -16.5, -8.8 -15.5 C-6.2 -11.5, -3 -10.2, -0.8 -10.2 Z" fill="#6B7055" stroke="currentColor" stroke-width="0.9"/>
-            </g>
-          </svg>
-        </span>
-        <button class="icon-btn" onclick="toggleMenu()" aria-label="Cerrar menú">✕</button>
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-[#c81e2b] text-white text-xs sm:text-sm font-semibold py-2 px-4 text-center tracking-wide">
+    PEDIDO MÍNIMO MAYORISTA: <span class="underline">6 UNIDADES MIXTAS</span> · ACTIVA HASTA 41% OFF AUTOMÁTICO EN TU CARRITO
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- LOGO TNGLO SVG -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0" aria-label="Tangelo TNGLO">
+        <svg viewBox="0 0 180 48" class="h-9 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Citrus & needle mark -->
+          <circle cx="22" cy="26" r="14" stroke="#e8622a" stroke-width="2.4"/>
+          <path d="M22 12 C22 7, 29 5, 33 8 C30 13, 25 13, 22 12 Z" fill="#6b7a4f"/>
+          <path d="M14 34 L31 15" stroke="#f5f2eb" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="32" cy="14" r="3" stroke="#f5f2eb" stroke-width="1.6"/>
+          <path d="M29 19 C33 20, 35 23, 33 27" stroke="#e8622a" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- Wordmark -->
+          <text x="46" y="34" fill="#f5f2eb" font-family="Inter, sans-serif" font-weight="800" font-size="24" letter-spacing="2.5">TANGEL</text>
+          <!-- Orange slice O -->
+          <circle cx="163" cy="25" r="9.5" stroke="#f5f2eb" stroke-width="1.8" fill="#e8622a"/>
+          <path d="M163 15.5 V34.5 M153.5 25 H172.5 M156.3 18.3 L169.7 31.7 M169.7 18.3 L156.3 31.7" stroke="#0c0c0d" stroke-width="1.2"/>
+        </svg>
+      </a>
+
+      <!-- NAV LINKS (Desktop) -->
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-widest text-neutral-300">
+        <a href="#catalogo" class="hover:text-white transition">Catálogo</a>
+        <a href="#mayorista" class="hover:text-white transition">Regla Mayorista</a>
+        <a href="#lookbook" class="hover:text-white transition">Lookbook</a>
+      </nav>
+
+      <!-- CART BUTTON -->
+      <button id="openCartBtn" class="relative flex items-center gap-2 bg-[#f5f2eb] text-[#0c0c0d] hover:bg-[#e8622a] hover:text-white transition px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9M9 22a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/>
+        </svg>
+        <span class="hidden sm:inline">Carrito</span>
+        <span id="headerCartCount" class="bg-[#0c0c0d] text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- EDITORIAL HERO POSTER -->
+  <section id="top" class="relative poster-grid overflow-hidden border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-12 lg:py-16">
+      <!-- Top Poster Meta -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold tracking-[0.2em] text-neutral-400 uppercase mb-6">
+        <span>VOL. 2026 · ISSUE 02</span>
+        <span>STREET CULTURE / MEDELLÍN, CO</span>
+        <span class="hidden sm:inline">EST. TNGLO · PRODUCCIÓN CONTINUA</span>
       </div>
-      <a href="#configurador" onclick="toggleMenu()">Elegir colores y tallas</a>
-      <a href="#detalles" onclick="toggleMenu()">Detalles de la tela</a>
-      <a href="#colores" onclick="toggleMenu()">Colores disponibles</a>
-      <a href="#fit" onclick="toggleMenu()">Cómo se ve puesto</a>
-      <a href="#tallas" onclick="toggleMenu()">Guía de tallas</a>
-      <a href="#faq" onclick="toggleMenu()">Preguntas frecuentes</a>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 min-w-0 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-light text-[11px] font-semibold tracking-wider uppercase text-[#ff8c52]">
+            <span class="w-2 h-2 rounded-full bg-[#e8622a]"></span>
+            Colección Mayorista &amp; Detal
+          </div>
+
+          <h1 class="font-display text-6xl sm:text-7xl lg:text-8xl leading-[0.92] uppercase text-[#f5f2eb]">
+            MOVE<br>
+            <span class="text-[#e8622a]">YOUR</span> WAY
+          </h1>
+
+          <p class="text-neutral-300 text-sm sm:text-base max-w-lg leading-relaxed">
+            Conjuntos deportivos, camisetas oversize en burda fría 270 g/m², hoodies doble forro y joggers de alta rotación. Combina <strong class="text-white">6 o más unidades mixtas</strong> y activa automáticamente el precio de fábrica en tu carrito.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#catalogo" class="bg-[#e8622a] hover:bg-[#ff7338] text-white font-bold text-sm px-6 py-3.5 rounded-full transition">
+              Explorar catálogo (16)
+            </a>
+            <button id="heroOpenCart" class="glass-light hover:bg-white/15 text-white font-semibold text-sm px-6 py-3.5 rounded-full transition">
+              Ver mi pedido
+            </button>
+          </div>
+
+          <!-- Stats Strip -->
+          <div class="grid grid-cols-3 gap-3 pt-4 max-w-md">
+            <div class="glass-light rounded-2xl p-3 text-center">
+              <div class="font-display text-2xl sm:text-3xl text-white">16</div>
+              <div class="text-[11px] text-neutral-400 uppercase tracking-wide">Referencias</div>
+            </div>
+            <div class="glass-light rounded-2xl p-3 text-center">
+              <div class="font-display text-2xl sm:text-3xl text-[#e8622a]">6+</div>
+              <div class="text-[11px] text-neutral-400 uppercase tracking-wide">Mín. Mixto</div>
+            </div>
+            <div class="glass-light rounded-2xl p-3 text-center">
+              <div class="font-display text-2xl sm:text-3xl text-white">-32%</div>
+              <div class="text-[11px] text-neutral-400 uppercase tracking-wide">Ahorro Prom.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Editorial Card -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-3xl overflow-hidden border border-white/15 bg-[#161618] shadow-2xl">
+            <img
+              src="https://api.treggio.co/storage/products/6b11feea06520_1796341482.webp"
+              alt="TNGLO Jogger + Hoodie"
+              class="w-full h-[380px] sm:h-[460px] object-cover object-top"
+              loading="eager"
+            />
+            <!-- Subtle dark gradient bottom only -->
+            <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+
+            <!-- Floating Spec Card -->
+            <div class="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-xs glass rounded-2xl p-4 space-y-2">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-[#ff8c52]">Best Seller</span>
+                <span class="text-[10px] text-neutral-300 font-mono">S · M · L · XL</span>
+              </div>
+              <div class="font-bold text-sm text-white">Jogger + Hoodie Hombre &amp; Dama</div>
+              <div class="flex items-baseline gap-2">
+                <span class="text-lg font-extrabold text-white">$84.900</span>
+                <span class="text-xs text-neutral-400 line-through">$125.000</span>
+                <span class="text-[10px] font-bold bg-[#e8622a] text-white px-2 py-0.5 rounded-full">x6+</span>
+              </div>
+            </div>
+
+            <!-- Top-right minimal barcode badge -->
+            <div class="hidden sm:flex flex-col items-end glass rounded-xl px-3 py-2 absolute top-4 right-4">
+              <div class="flex gap-[2px] h-5 items-end">
+                <span class="w-[2px] h-full bg-white"></span>
+                <span class="w-[1px] h-4/5 bg-white"></span>
+                <span class="w-[3px] h-full bg-white"></span>
+                <span class="w-[1px] h-full bg-white"></span>
+                <span class="w-[2px] h-3/4 bg-white"></span>
+                <span class="w-[2px] h-full bg-white"></span>
+                <span class="w-[1px] h-full bg-white"></span>
+                <span class="w-[3px] h-5/6 bg-white"></span>
+              </div>
+              <span class="text-[9px] font-mono tracking-widest text-neutral-300 mt-1">TNGLO-2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHOLESALE PROGRESS BANNER -->
+  <section id="mayorista" class="border-b border-white/10 bg-[#111113]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="text-xs font-bold uppercase tracking-widest text-[#e8622a]">Estado de tu tarifa</div>
+        <div id="bannerStatusText" class="text-sm sm:text-base font-semibold text-white">
+          Agrega 6 unidades mixtas para activar precio mayorista automático.
+        </div>
+      </div>
+      <div class="w-full md:w-80 space-y-1.5">
+        <div class="flex justify-between text-xs font-medium text-neutral-400">
+          <span id="bannerQtyLabel">0 / 6 unidades</span>
+          <span id="bannerTierLabel">Precio unidad</span>
+        </div>
+        <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+          <div id="bannerProgressBar" class="h-full bg-[#e8622a] transition-all duration-300 rounded-full" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG SECTION -->
+  <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#e8622a] mb-2">Catálogo Oficial</div>
+        <h2 class="font-display text-4xl sm:text-5xl uppercase text-white leading-none">
+          16 Referencias TNGLO
+        </h2>
+      </div>
+
+      <!-- Search + Filters -->
+      <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Buscar prenda o SKU..."
+          class="bg-[#1a1a1d] border border-white/10 focus:border-[#e8622a] outline-none text-sm text-white placeholder-neutral-500 px-4 py-2.5 rounded-full w-full sm:w-60"
+        />
+        <select
+          id="segmentFilter"
+          class="bg-[#1a1a1d] border border-white/10 focus:border-[#e8622a] outline-none text-sm text-white px-4 py-2.5 rounded-full"
+        >
+          <option value="todos">Todos los géneros</option>
+          <option value="Hombres">Hombres</option>
+          <option value="Damas">Damas</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryPills">
+      <button data-cat="todos" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#f5f2eb] text-[#0c0c0d] transition">Todos (16)</button>
+      <button data-cat="conjunto" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#1a1a1d] text-neutral-300 border border-white/10 hover:border-white/30 transition">Conjuntos (6)</button>
+      <button data-cat="camiseta" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#1a1a1d] text-neutral-300 border border-white/10 hover:border-white/30 transition">Camisetas (4)</button>
+      <button data-cat="superior" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#1a1a1d] text-neutral-300 border border-white/10 hover:border-white/30 transition">Hoodies &amp; Buzos (4)</button>
+      <button data-cat="inferior" class="cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#1a1a1d] text-neutral-300 border border-white/10 hover:border-white/30 transition">Joggers (2)</button>
+    </div>
+
+    <!-- Products Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <!-- Rendered by JS -->
+    </div>
+  </main>
+
+  <!-- EDITORIAL LOOKBOOK STRIP -->
+  <section id="lookbook" class="border-t border-white/10 bg-[#111113] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#c81e2b] mb-1">Tip de rentabilidad</div>
+          <h3 class="font-display text-3xl sm:text-4xl uppercase text-white">Conjuntos vs. Prendas sueltas</h3>
+        </div>
+        <p class="text-xs sm:text-sm text-neutral-400 max-w-md">
+          Si llevas camisetas y joggers por separado, el carrito detecta automáticamente si te sale más económico emparejarlos como conjunto <strong class="text-white">Jogger + Essencial</strong>.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-[#1a1a1d] border border-white/10 rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-bold text-[#e8622a] uppercase">01 · Combina libre</div>
+          <div class="font-bold text-white">6 unidades mixtas</div>
+          <p class="text-xs text-neutral-400 leading-relaxed">Puedes mezclar conjuntos, buzos, hoodies, camisetas y joggers de dama o hombre en el mismo pedido.</p>
+        </div>
+        <div class="bg-[#1a1a1d] border border-white/10 rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-bold text-[#e8622a] uppercase">02 · Tarifa automática</div>
+          <div class="font-bold text-white">Hasta 41% de descuento</div>
+          <p class="text-xs text-neutral-400 leading-relaxed">Al llegar a 6 unidades, todos los ítems en el carrito cambian en tiempo real al precio mayorista de fábrica.</p>
+        </div>
+        <div class="bg-[#1a1a1d] border border-white/10 rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-bold text-[#e8622a] uppercase">03 · Cierre rápido</div>
+          <div class="font-bold text-white">Pedido listo para WhatsApp</div>
+          <p class="text-xs text-neutral-400 leading-relaxed">Genera el resumen exacto con SKU, color, talla, cantidades y total para copiar o enviar directo por WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (with subtle demo quick-test buttons) -->
+  <footer class="border-t border-white/10 bg-[#09090a] py-10 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1">
+        <div class="font-bold text-white tracking-wider">TNGLO · TANGELO</div>
+        <div class="text-xs text-neutral-500">Medellín, Antioquia · Producción continua y envíos a todo Colombia.</div>
+      </div>
+      <!-- Discreet demo buttons -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[10px] uppercase tracking-widest text-neutral-500 mr-1">Demo rápida:</span>
+        <button onclick="loadDemo('pair')" class="text-[11px] bg-white/5 hover:bg-white/15 border border-white/10 text-neutral-300 px-3 py-1.5 rounded-full transition">3 camisetas + 3 joggers</button>
+        <button onclick="loadDemo('mix')" class="text-[11px] bg-white/5 hover:bg-white/15 border border-white/10 text-neutral-300 px-3 py-1.5 rounded-full transition">Mixto 6 uds</button>
+        <button onclick="clearCart()" class="text-[11px] bg-white/5 hover:bg-red-500/20 border border-white/10 text-neutral-400 px-3 py-1.5 rounded-full transition">Vaciar</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRODUCT QUICK-VIEW / GALLERY MODAL -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-[#141416] border border-white/15 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 relative">
+        <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm font-bold z-10">✕</button>
+        <div class="space-y-3">
+          <div class="rounded-2xl overflow-hidden bg-[#1e1e22] aspect-[4/5]">
+            <img id="modalMainImg" src="" alt="" class="w-full h-full object-cover object-top" />
+          </div>
+          <div id="modalThumbs" class="flex gap-2 overflow-x-auto no-scrollbar"></div>
+        </div>
+        <div class="flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#e8622a]">
+              <span id="modalSeg"></span> · <span id="modalSku" class="text-neutral-400 font-mono"></span>
+            </div>
+            <h3 id="modalTitle" class="text-2xl font-extrabold text-white leading-tight"></h3>
+            <p id="modalDesc" class="text-xs sm:text-sm text-neutral-300 leading-relaxed"></p>
+            <div class="flex items-baseline gap-3 pt-1">
+              <span id="modalMayorPrice" class="text-2xl font-extrabold text-[#e8622a]"></span>
+              <span class="text-xs text-neutral-400">mayor (6+)</span>
+              <span id="modalUnitPrice" class="text-sm text-neutral-500 line-through"></span>
+            </div>
+            <div class="space-y-1.5 pt-2">
+              <div class="text-xs font-semibold text-neutral-300">Color: <span id="modalColorName" class="text-white"></span></div>
+              <div id="modalColors" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div class="space-y-1.5 pt-2">
+              <div class="text-xs font-semibold text-neutral-300">Talla</div>
+              <div id="modalSizes" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+          <button id="modalAddBtn" class="w-full bg-[#e8622a] hover:bg-[#ff7338] text-white font-bold py-3.5 rounded-full text-sm transition">
+            Agregar al carrito
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="page-shell">
-    <!-- Header -->
-    <header>
-      <div class="nav">
-        <button class="icon-btn" onclick="toggleMenu()" aria-label="Abrir menú">
-          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-        <a href="#" class="logo" aria-label="TANGELO Inicio">
-          <svg class="logo-header-svg" viewBox="0 0 176 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <text x="14" y="31" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="500" letter-spacing="4.5" fill="currentColor">TANGEL</text>
-            <g transform="translate(152, 22.5)">
-              <circle cx="0" cy="0" r="10.2" stroke="currentColor" stroke-width="1.7"/>
-              <circle cx="0" cy="0" r="7.8" fill="#D97240"/>
-              <g stroke="#F4F1EA" stroke-width="1.2">
-                <line x1="0" y1="-7.8" x2="0" y2="7.8"/>
-                <line x1="-7.8" y1="0" x2="7.8" y2="0"/>
-                <line x1="-5.5" y1="-5.5" x2="5.5" y2="5.5"/>
-                <line x1="5.5" y1="-5.5" x2="-5.5" y2="5.5"/>
-              </g>
-              <path d="M-0.8 -10.2 C-2.5 -15, -7 -16.5, -8.8 -15.5 C-6.2 -11.5, -3 -10.2, -0.8 -10.2 Z" fill="#6B7055" stroke="currentColor" stroke-width="0.9"/>
-            </g>
-          </svg>
-        </a>
-        <a href="#pedido" class="icon-btn" aria-label="Ir al pedido">
-          <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg>
-        </a>
-      </div>
-      <div class="topbar">Envío gratis en Medellín · Fuera de Medellín según transportadora</div>
-    </header>
-
-    <!-- HERO -->
-    <section class="hero">
-      <!-- Emblema TANGELO completo integrado en código -->
-      <div class="logo-hero-wrap" aria-hidden="true">
-        <svg class="logo-hero-svg" viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(4, 4)">
-            <path d="M104 52 C84 42, 62 24, 52 8 C72 14, 92 24, 104 52 Z" stroke="#141414" stroke-width="2.8" stroke-linejoin="round" fill="none"/>
-            <path d="M58 14 C74 26, 89 36, 102 50" stroke="#6B7055" stroke-width="2.8" stroke-linecap="round"/>
-            <path d="M107 54 C109 39, 116 28, 125 21" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
-            <path d="M101 52 C66 50, 44 76, 44 108 C44 144, 72 168, 110 168 C118 168, 125 166, 130 164" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
-            <path d="M104 62 C76 64, 56 84, 56 108 C56 116, 58 124, 61 131" stroke="#D97240" stroke-width="3" stroke-linecap="round"/>
-            <path d="M68 142 C78 154, 94 160, 112 160" stroke="#D97240" stroke-width="3" stroke-linecap="round"/>
-            <path d="M124 54 C152 60, 170 84, 166 114 C162 128, 154 138, 144 144" stroke="#D97240" stroke-width="3" stroke-linecap="round"/>
-            <path d="M100 124 L152 56 C157 48, 156 36, 146 34 C138 32, 132 40, 137 47" stroke="#141414" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M122 140 C118 154, 130 172, 152 172 C178 172, 194 154, 194 130 C194 114, 184 104, 174 108 C166 112, 162 122, 154 128 C144 134, 126 128, 122 140 Z" fill="#F4F1EA" stroke="#141414" stroke-width="2.8" stroke-linejoin="round"/>
-            <path d="M134 152 C140 162, 152 164, 166 162 C178 158, 184 148, 186 138" stroke="#D97240" stroke-width="2.6" stroke-linecap="round"/>
-          </g>
-        </svg>
+  <!-- CART DRAWER -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden justify-end bg-black/70 backdrop-blur-xs">
+    <div class="drawer-anim bg-[#141416] border-l border-white/10 w-full max-w-md h-full flex flex-col shadow-2xl">
+      <!-- Drawer Header -->
+      <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-lg text-white">Tu pedido TNGLO</h3>
+          <div id="drawerSubTitle" class="text-xs text-neutral-400">0 unidades en carrito</div>
+        </div>
+        <button id="closeCartBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-bold">✕</button>
       </div>
 
-      <h1 class="display-title">Pack Pareja Deportivo</h1>
-      <p class="hero-sub">2 Conjuntos · Chompa Hoodie + Jogger</p>
-      <p class="hero-fabric">Algodón Perchado Heavyweight Premium</p>
-
-      <div class="price-pill">PACK COMPLETO · $189.900 COP</div>
-      <div class="hero-meta">Envío gratis en Medellín · Fuera de Medellín costo aparte según transportadora</div>
-
-      <div class="photo-frame photo-hero">
-        <img src="hero.jpg" alt="TANGELO Pack Pareja" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <div class="photo-label" style="display:none;">
-          <strong>Foto Hero · Studio Clean</strong>
-          Guarda tu imagen como <strong>hero.jpg</strong> en esta misma carpeta.
+      <!-- Progress -->
+      <div class="px-5 py-3 bg-[#1a1a1d] border-b border-white/10 space-y-2">
+        <div class="flex justify-between text-xs font-semibold">
+          <span id="drawerProgressText" class="text-white">Faltan 6 uds para precio mayorista</span>
+          <span id="drawerProgressPct" class="text-[#e8622a]">0%</span>
+        </div>
+        <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+          <div id="drawerProgressBar" class="h-full bg-[#e8622a] transition-all duration-300" style="width: 0%;"></div>
         </div>
       </div>
 
-      <p style="font-size:14.5px;margin-top:18px;font-weight:500;">
-        Estilo urbano y comodidad sin límites.<br>Elige el color y la talla de cada conjunto por separado.
-      </p>
-
-      <div class="steps">
-        <div class="step-item"><span class="step-num">1</span> Elige color y talla de cada conjunto por separado</div>
-        <div class="step-item"><span class="step-num">2</span> Envíanos tus datos por WhatsApp (sin tarjeta)</div>
-        <div class="step-item"><span class="step-num">3</span> Paga en efectivo al recibir en tu puerta</div>
-      </div>
-
-      <!-- Interactive Configurator -->
-      <div class="config-box" id="configurador">
-        <!-- Conjunto 1: Hombre -->
-        <div class="pack-block">
-          <div class="pack-block-title">
-            <span>Conjunto 1 · Corte Hombre</span>
-            <span class="pack-badge" id="badgeHombre">Negro · M</span>
-          </div>
-          <div class="config-row">
-            <div class="config-label"><span>Color Hombre</span><span id="labelColorHombre">Negro</span></div>
-            <div class="mini-swatches" id="swatchesHombre"></div>
-          </div>
-          <div class="config-row">
-            <div class="config-label"><span>Talla Hombre</span><span id="labelTallaHombre">M</span></div>
-            <div class="pill-group">
-              <button type="button" class="opt-btn" onclick="setTalla('hombre', 'S', this)">S</button>
-              <button type="button" class="opt-btn active" onclick="setTalla('hombre', 'M', this)">M</button>
-              <button type="button" class="opt-btn" onclick="setTalla('hombre', 'L', this)">L</button>
-              <button type="button" class="opt-btn" onclick="setTalla('hombre', 'XL', this)">XL</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Conjunto 2: Mujer -->
-        <div class="pack-block">
-          <div class="pack-block-title">
-            <span>Conjunto 2 · Corte Mujer</span>
-            <span class="pack-badge" id="badgeMujer">Blanco Hueso · S</span>
-          </div>
-          <div class="config-row">
-            <div class="config-label"><span>Color Mujer</span><span id="labelColorMujer">Blanco Hueso</span></div>
-            <div class="mini-swatches" id="swatchesMujer"></div>
-          </div>
-          <div class="config-row">
-            <div class="config-label"><span>Talla Mujer</span><span id="labelTallaMujer">S</span></div>
-            <div class="pill-group">
-              <button type="button" class="opt-btn active" onclick="setTalla('mujer', 'S', this)">S</button>
-              <button type="button" class="opt-btn" onclick="setTalla('mujer', 'M', this)">M</button>
-              <button type="button" class="opt-btn" onclick="setTalla('mujer', 'L', this)">L</button>
-              <button type="button" class="opt-btn" onclick="setTalla('mujer', 'XL', this)">XL</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="pack-summary" id="packSummary">
-          <strong>Tu Pack:</strong> Hombre en <strong>Negro (M)</strong> + Mujer en <strong>Blanco Hueso (S)</strong>
-        </div>
-      </div>
-
-      <div style="margin-top:14px;">
-        <a id="waTopBtn" class="btn btn-accent" href="#" target="_blank" rel="noopener">
-          Pedir por WhatsApp / Comprar →
-        </a>
-        <p class="cta-note">Medellín y Área Metropolitana: Pago contraentrega</p>
-      </div>
-    </section>
-
-    <hr class="divider" />
-
-    <!-- DETALLES -->
-    <section class="section-pad" id="detalles">
-      <h2 class="display-title" style="font-size:28px;text-align:center;margin-bottom:16px;">
-        Detalles que hacen<br>la diferencia
-      </h2>
-
-      <div class="photo-frame photo-macro">
-        <img src="tela.jpg" alt="Textura algodón perchado" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <div class="photo-label" style="display:none;">
-          <strong>Macro Textura de Tela</strong>
-          Guarda tu imagen como <strong>tela.jpg</strong> en esta misma carpeta.
-        </div>
-      </div>
-      <p style="text-align:center;font-size:13.5px;font-weight:600;margin-top:10px;">
-        Algodón Perchado Ultra Suave (320g Heavyweight)
-      </p>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <svg class="feature-icon" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 3c-3 3-6 5.5-6 9a6 6 0 0012 0c0-3.5-3-6-6-9z"/></svg>
-          <h3>Algodón Perchado</h3>
-          <p>Felpa interna térmica ultra suave al tacto.</p>
-        </div>
-        <div class="feature-card">
-          <svg class="feature-icon" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M6 4l3 2h6l3-2 3 4-3 2v10H6V10L3 8l3-4z"/></svg>
-          <h3>Corte Hombre y Mujer</h3>
-          <p>Hormas diferenciadas con caída natural y fit relajado.</p>
-        </div>
-        <div class="feature-card">
-          <svg class="feature-icon" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 12h16M4 16h16M8 8l4-4 4 4"/></svg>
-          <h3>Costuras Dobles</h3>
-          <p>Confección reforzada de alta resistencia.</p>
-        </div>
-        <div class="feature-card">
-          <svg class="feature-icon" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V5a3 3 0 016 0v2"/></svg>
-          <h3>Bolsillos Prácticos</h3>
-          <p>Canguro en chompa y laterales amplios en jogger.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- COLORES DISPONIBLES -->
-    <section class="dark-section" id="colores">
-      <h2 class="display-title" style="font-size:28px;text-align:center;">Colores Disponibles</h2>
-      <p class="sub">Elige a qué conjunto quieres aplicar el color</p>
-
-      <div class="target-tabs">
-        <button type="button" class="target-tab active" id="tabHombre" onclick="setActiveTarget('hombre')">
-          Conjunto Hombre
-        </button>
-        <button type="button" class="target-tab" id="tabMujer" onclick="setActiveTarget('mujer')">
-          Conjunto Mujer
+      <!-- Smart Combo Alert -->
+      <div id="smartComboAlert" class="hidden mx-4 mt-3 p-3.5 rounded-2xl bg-[#e8622a]/15 border border-[#e8622a]/40 text-xs space-y-2">
+        <div class="font-bold text-[#ff8c52]">💡 Ahorra emparejando en conjuntos</div>
+        <div id="smartComboText" class="text-neutral-200 leading-relaxed"></div>
+        <button onclick="convertPairsToSets()" class="bg-[#e8622a] hover:bg-[#ff7338] text-white font-bold px-3 py-1.5 rounded-full text-[11px] transition">
+          Convertir a conjunto y ahorrar
         </button>
       </div>
 
-      <div class="colors-grid" id="colorsGrid"></div>
-    </section>
+      <!-- Cart Items -->
+      <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- Rendered by JS -->
+      </div>
 
-    <!-- FIT REAL -->
-    <section class="section-pad" id="fit">
-      <h2 class="display-title" style="font-size:26px;text-align:center;">Cómo se ve puesto · Fit Real</h2>
-      <p style="text-align:center;font-size:13px;color:var(--ink-muted);margin-top:4px;">Hormas separadas para hombre y mujer</p>
-
-      <div class="fit-grid">
-        <div class="fit-card">
-          <div class="photo-frame" style="aspect-ratio:3/4;">
-            <img src="hombre.jpg" alt="Corte Hombre" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="photo-label" style="display:none;"><strong>Corte Hombre</strong>Guarda como <strong>hombre.jpg</strong></div>
+      <!-- Cart Footer -->
+      <div class="p-4 sm:p-5 border-t border-white/10 bg-[#111113] space-y-3">
+        <div class="space-y-1 text-sm">
+          <div class="flex justify-between text-neutral-400 text-xs">
+            <span>Tarifa aplicada</span>
+            <span id="cartTierBadge" class="font-bold text-white">Unidad</span>
           </div>
-          <span class="fit-tag">Corte Hombre</span>
-        </div>
-        <div class="fit-card">
-          <div class="photo-frame" style="aspect-ratio:3/4;">
-            <img src="mujer.jpg" alt="Corte Mujer" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="photo-label" style="display:none;"><strong>Corte Mujer</strong>Guarda como <strong>mujer.jpg</strong></div>
+          <div id="cartSavingsRow" class="hidden flex justify-between text-xs text-emerald-400 font-semibold">
+            <span>Ahorro mayorista</span>
+            <span id="cartSavings">$0</span>
           </div>
-          <span class="fit-tag">Corte Mujer</span>
+          <div class="flex justify-between text-base font-extrabold text-white pt-1">
+            <span>Total</span>
+            <span id="cartTotal">$0</span>
+          </div>
+        </div>
+
+        <button onclick="copyWhatsAppMessage()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-full text-sm transition flex items-center justify-center gap-2">
+          <span>Copiar pedido para WhatsApp</span>
+        </button>
+        <div id="copyToast" class="hidden text-center text-xs font-semibold text-emerald-400">
+          ¡Mensaje copiado al portapapeles!
         </div>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <hr class="divider" />
-
-    <!-- GUÍA DE TALLAS -->
-    <section class="section-pad" id="tallas">
-      <h2 class="display-title" style="font-size:26px;text-align:center;">Así eliges tu talla ideal</h2>
-      <p style="text-align:center;font-size:13px;color:var(--ink-muted);margin-top:3px;">Fit relajado / oversized (S, M, L, XL)</p>
-
-      <div class="size-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Talla</th>
-              <th>Ancho</th>
-              <th>Largo Chompa</th>
-              <th>Largo Jogger</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>S</strong></td><td>58cm</td><td>68cm</td><td>98cm</td></tr>
-            <tr><td><strong>M</strong></td><td>60cm</td><td>70cm</td><td>100cm</td></tr>
-            <tr><td><strong>L</strong></td><td>62cm</td><td>72cm</td><td>103cm</td></tr>
-            <tr><td><strong>XL</strong></td><td>64cm</td><td>74cm</td><td>106cm</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="size-note">Si prefieres un look más ajustado, elige una talla menos.</p>
-    </section>
-
-    <hr class="divider" />
-
-    <!-- FAQ -->
-    <section class="section-pad" id="faq">
-      <h2 class="display-title" style="font-size:26px;text-align:center;margin-bottom:10px;">Preguntas Frecuentes</h2>
-
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">¿La tela es abrigada? <span class="faq-plus">+</span></button>
-        <div class="faq-a">Sí, está confeccionado en algodón perchado de 320g heavyweight con felpa interna suave, ideal para clima fresco y uso diario sin perder estructura.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">¿Puedo mezclar colores o tallas? <span class="faq-plus">+</span></button>
-        <div class="faq-a">Sí, en este Pack Pareja puedes elegir el color y la talla de cada conjunto (Hombre y Mujer) de forma totalmente independiente antes de pedir por WhatsApp.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">¿Cómo es el pago contraentrega? <span class="faq-plus">+</span></button>
-        <div class="faq-a">No necesitas tarjeta. Confirmas tu pedido por WhatsApp y pagas en efectivo al recibirlo en tu puerta (disponible en Medellín y Área Metropolitana).</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">¿Tienen garantía de cambio? <span class="faq-plus">+</span></button>
-        <div class="faq-a">Sí, contamos con garantía de cambio de talla gratis si necesitas ajustar el fit de tu prenda.</div>
-      </div>
-    </section>
-
-    <!-- RESEÑAS -->
-    <section class="section-pad" style="padding-top:6px;">
-      <p style="text-align:center;font-size:13px;font-weight:700;letter-spacing:0.03em;">
-        RESEÑAS REALES (4.9/5 <span style="color:#D49B1A;">★★★★★</span>)
-      </p>
-      <div class="reviews-row">
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          “Calidad increíble, súper abrigado y el fit queda brutal.”
-          <div class="review-author">Andrés M.</div>
-        </div>
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          “Pedí el rosa pastel y el hueso, me llegó súper rápido.”
-          <div class="review-author">Camila R.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHECKOUT FINAL -->
-    <section class="checkout-box" id="pedido">
-      <!-- Logo TANGELO versión fondo oscuro integrado en código -->
-      <div class="logo-footer-wrap">
-        <svg class="logo-footer-svg" viewBox="0 0 220 225" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TANGELO">
-          <g transform="translate(4, 2)">
-            <path d="M104 52 C84 42, 62 24, 52 8 C72 14, 92 24, 104 52 Z" stroke="#F4F1EA" stroke-width="2.8" stroke-linejoin="round" fill="none"/>
-            <path d="M58 14 C74 26, 89 36, 102 50" stroke="#9AA082" stroke-width="2.8" stroke-linecap="round"/>
-            <path d="M107 54 C109 39, 116 28, 125 21" stroke="#F4F1EA" stroke-width="3" stroke-linecap="round"/>
-            <path d="M101 52 C66 50, 44 76, 44 108 C44 144, 72 168, 110 168 C118 168, 125 166, 130 164" stroke="#F4F1EA" stroke-width="2.8" stroke-linecap="round"/>
-            <path d="M104 62 C76 64, 56 84, 56 108 C56 116, 58 124, 61 131" stroke="#D97240" stroke-width="3" stroke-linecap="round"/>
-            <path d="M68 142 C78 154, 94 160, 112 160" stroke="#D97240" stroke-width="3" stroke-linecap="round"/>
-            <path d="M124 54 C152 60, 170 84, 166 114 C162 128, 154 138, 144 144" stroke="#D97240" stroke-width="3" stroke-linecap="round"/>
-            <path d="M100 124 L152 56 C157 48, 156 36, 146 34 C138 32, 132 40, 137 47" stroke="#F4F1EA" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M122 140 C118 154, 130 172, 152 172 C178 172, 194 154, 194 130 C194 114, 184 104, 174 108 C166 112, 162 122, 154 128 C144 134, 126 128, 122 140 Z" fill="#151515" stroke="#F4F1EA" stroke-width="2.8" stroke-linejoin="round"/>
-            <path d="M134 152 C140 162, 152 164, 166 162 C178 158, 184 148, 186 138" stroke="#D97240" stroke-width="2.6" stroke-linecap="round"/>
-          </g>
-          <text x="30" y="212" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="500" letter-spacing="4.2" fill="#F4F1EA">TANGEL</text>
-          <g transform="translate(164, 203.5)">
-            <circle cx="0" cy="0" r="11" stroke="#F4F1EA" stroke-width="1.5"/>
-            <circle cx="0" cy="0" r="8.4" fill="#D97240"/>
-            <g stroke="#151515" stroke-width="1.2">
-              <line x1="0" y1="-8.4" x2="0" y2="8.4"/>
-              <line x1="-8.4" y1="0" x2="8.4" y2="0"/>
-              <line x1="-6" y1="-6" x2="6" y2="6"/>
-              <line x1="6" y1="-6" x2="-6" y2="6"/>
-            </g>
-          </g>
-        </svg>
-      </div>
-
-      <p class="eyebrow" style="color:#B8B4AC;">Completa tu pedido · Pago contraentrega</p>
-      <h2 class="display-title" style="font-size:24px;margin-top:6px;">Pack Pareja · Hoodie + Jogger</h2>
-      <div class="checkout-price">$189.900 COP</div>
-      <p style="font-size:12.5px;color:#CFCBC2;">Envío gratis en Medellín · Fuera de Medellín aparte</p>
-
-      <ul class="perks">
-        <li>✓ Envío gratis incluido en Medellín</li>
-        <li>✓ Fuera de Medellín: envío aparte (según empresa de envíos)</li>
-        <li>✓ Pago contraentrega Medellín y Área Metropolitana</li>
-        <li>✓ Garantía de cambio de talla gratis</li>
-      </ul>
-
-      <a id="waBottomBtn" class="btn btn-accent" href="#" target="_blank" rel="noopener">
-        Pedir por WhatsApp · Pago contraentrega →
-      </a>
-
-      <div class="footer-meta">
-        TANGELO · Confección Nacional · Medellín, Colombia · <span style="color:#D97240;">★★★★★</span> +10.000 clientes satisfechos
-      </div>
-    </section>
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-[#f5f2eb] text-[#0c0c0d] font-bold text-xs px-4 py-2.5 rounded-full shadow-xl">
+    Agregado al carrito
   </div>
 
   <script>
-    // Tu número de WhatsApp configurado (+57 300 152 5254)
-    const WHATSAPP_NUMBER = '573001525254';
+    const PRODUCTS = [{"id": "prod-1", "sku": "CAMISETA-OVERSIZE-COPY", "titulo": "Camiseta Oversize burda fria *270gms*", "categoria": "Camiseta Oversize Hombres", "segmento": "Hombres", "kind": "camiseta", "precio": 65000, "precio_mayor": 53300, "descripcion": "Corte urbano amplio, hombros caídos y tejido grueso con excelente caída. Tendencia de alta demanda respaldada por producción constante y acabados impecables.", "imagen": "https://api.treggio.co/storage/products/6b1f38984e0be_1797208216.webp", "galeria": ["https://api.treggio.co/storage/products/6b1f38984e0be_1797208216.webp", "https://api.treggio.co/storage/products/6b1f3891e9e08_1797208209.webp", "https://api.treggio.co/storage/products/6b1f38930313c_1797208211.webp", "https://api.treggio.co/storage/products/6b1f38938014b_1797208211.webp", "https://api.treggio.co/storage/products/6b240dc15ef40_1797524929.webp", "https://api.treggio.co/storage/products/6b240ddba58fc_1797524955.webp"], "colores": [{"name": "Blanco", "hex": "#FFFFFF"}, {"name": "Negro", "hex": "#000000"}, {"name": "Beige", "hex": "#ffdf94"}, {"name": "Verde", "hex": "#105036"}, {"name": "Hueso", "hex": "#feffd1"}, {"name": "Gris", "hex": "#828282"}], "tallas": ["S", "M", "L", "XL"]}, {"id": "prod-2", "sku": "JOGGER-ESSENCIAL-H", "titulo": "Jogger + Essencial Hombre", "categoria": "Jogger + Essencial Hombres", "segmento": "Hombres", "kind": "conjunto", "precio": 69900, "precio_mayor": 46000, "descripcion": "El outfit diario perfecto de salida rápida. Combina camiseta básica en algodón suave con cuello reforzado y jogger cómodo de tela resistente con bota ajustada. Alta rotación asegurada con el cumplimiento y abastecimiento directo que tu negocio necesita.", "imagen": "https://api.treggio.co/storage/products/6b24a0578a9cc_1797562455.webp", "galeria": ["https://api.treggio.co/storage/products/6b24a0578a9cc_1797562455.webp", "https://api.treggio.co/storage/products/6b24a051d1710_1797562449.webp", "https://api.treggio.co/storage/products/6b24a0523adcd_1797562450.webp", "https://api.treggio.co/storage/products/6b24a052924b4_1797562450.webp"], "colores": [{"name": "Blanco", "hex": "#FFFFFF"}, {"name": "Rojo", "hex": "#E11D2A"}, {"name": "Negro", "hex": "#000000"}, {"name": "Gris", "hex": "#808080"}, {"name": "Beige", "hex": "#E8DCC4"}, {"name": "Marron", "hex": "#4d2a0a"}, {"name": "Azul Rey", "hex": "#160a71"}, {"name": "Vinotinto", "hex": "#8f1414"}], "tallas": ["S", "M", "L", "XL"]}, {"id": "prod-3", "sku": "JOGGER-HOODIE-H", "titulo": "Jogger + Hoodie Hombre", "categoria": "Jogger + Hoodie Hombres", "segmento": "Hombres", "kind": "conjunto", "precio": 125000, "precio_mayor": 84900, "descripcion": "El conjunto urbano estrella para aumentar tu ticket promedio. Elaborado en tela gruesa de alto confort, une hoodie de capota doble forrada y bolsillo canguro con jogger de excelente caída y resistencia. Producción constante y acabados impecables de tu aliado mayorista.", "imagen": "https://api.treggio.co/storage/products/6b11feea06520_1796341482.webp", "galeria": ["https://api.treggio.co/storage/products/6b11feea06520_1796341482.webp", "https://api.treggio.co/storage/products/6b11fee1cd029_1796341473.webp", "https://api.treggio.co/storage/products/6b11fee2433e7_1796341474.webp", "https://api.treggio.co/storage/products/6b11fee2a6fd7_1796341474.webp", "https://api.treggio.co/storage/products/6b249d4799cde_1797561671.webp", "https://api.treggio.co/storage/products/6b249d47e5ef6_1797561671.webp", "https://api.treggio.co/storage/products/6b249d483788d_1797561672.webp"], "colores": [{"name": "Negro", "hex": "#000000"}, {"name": "Gris", "hex": "#808080"}, {"name": "Beige", "hex": "#E8DCC4"}, {"name": "Blanco", "hex": "#ffffff"}, {"name": "Vinotinto", "hex": "#6e1212"}, {"name": "Rojo", "hex": "#ff0000"}, {"name": "Azul", "hex": "#333aff"}], "tallas": ["S", "M", "L", "XL"]}, {"id": "prod-4", "sku": "JOGGER-ESSENCIAL-AJUSTADA-D", "titulo": "Jogger + Essencial Dama", "categoria": "Jogger + Essencial Ajustada Damas", "segmento": "Damas", "kind": "conjunto", "precio": 64900, "precio_mayor": 44000, "descripcion": "💕 ¡La combinación perfecta para lucir increíble! Nuestro conjunto de jogger con camiseta ajustada resalta tu silueta con un estilo femenino y moderno. Un outfit que combina frescura, libertad de movimiento y ese toque de estilo que te hace destacar. ✨👚🌸", "imagen": "https://api.treggio.co/storage/products/6b249bc190919_1797561281.webp", "galeria": ["https://api.treggio.co/storage/products/6b249bc190919_1797561281.webp", "https://api.treggio.co/storage/products/6b249b93787a1_1797561235.webp", "https://api.treggio.co/storage/products/6b249b940dda9_1797561236.webp", "https://api.treggio.co/storage/products/6b249b948b081_1797561236.webp"], "colores": [{"name": "Blanco", "hex": "#FFFFFF"}, {"name": "Rojo", "hex": "#E11D2A"}, {"name": "Negro", "hex": "#000000"}, {"name": "Gris", "hex": "#808080"}, {"name": "Beige", "hex": "#e8dcc4"}, {"name": "Azul Rey", "hex": "#160a71"}, {"name": "Lavanda", "hex": "#B9A6E6"}, {"name": "Gris Raton", "hex": "#cfcfcf"}], "tallas": ["S", "M", "L", "XL"]}, {"id": "prod-5", "sku": "JOGGER-BUZO-CUELLO-REDONDO-D", "titulo": "Jogger + Buzo Dama", "categoria": "Buzo + Jogger Damas", "segmento": "Damas", "kind": "conjunto", "precio": 110000, "precio_mayor": 69500, "descripcion": "Conjunto cómodo y abrigado con horma estilizada y acabados de alta durabilidad. Combina buzo de caída favorecedora con jogger de cintura elástica y ajuste perfecto. Calidad uniforme en cada lote para maximizar la rentabilidad de tu tienda.", "imagen": "https://api.treggio.co/storage/products/6b249a9e1887a_1797560990.webp", "galeria": ["https://api.treggio.co/storage/products/6b249a9e1887a_1797560990.webp", "https://api.treggio.co/storage/products/6b249a8dab6dd_1797560973.webp", "https://api.treggio.co/storage/products/6b249a8ead015_1797560974.webp"], "colores": [{"name": "Blanco", "hex": "#FFFFFF"}, {"name": "Rojo", "hex": "#E11D2A"}, {"name": "Negro", "hex": "#000000"}, {"name": "Gris", "hex": "#808080"}, {"name": "Rosa", "hex": "#fdb9eb"}, {"name": "Gris Raton", "hex": "#cfcfcf"}, {"name": "Rosa Cereza", "hex": "#ff24ed"}, {"name": "Azul", "hex": "#0a1bff"}, {"name": "Lila", "hex": "#d491f2"}], "tallas": ["S", "M", "L", "XL"]}, {"id": "prod-6", "sku": "JOGGER-HOODIE-D", "titulo": "Jogger + Hoodie D", "categoria": "Jogger + Hoodie Damas", "segmento": "Damas", "kind": "conjunto", "precio": 125000, "precio_mayor": 84900, "descripcion": "🌸Conjunto moderno de gran demanda que equilibra estilo, suavidad y durabilidad. Incluye hoodie con capota estructurada y jogger de horma cómoda con costuras reforzadas. Surte tu inventario con entregas puntuales y calidad garantizada. 💗✨", "imagen": "https://api.treggio.co/storage/products/6b2497c79346c_1797560263.webp", "galeria": ["https://api.treggio.co/storage/products/6b2497c79346c_1797560263.webp", "https://api.treggio.co/storage/products/6b11fa5f0106c_1796340319.webp", "https://api.treggio.co/storage/products/6b11fb202adba_1796340512.webp", "https://api.treggio.co/storage/products/6b24983a1ebf7_1797560378.webp", "https://api.treggio.co/storage/products/6b24983adbe2f_1797560378.webp", "https://api.treggio.co/storage/products/6b24983b36cb4_1797560379.webp", "https://api.treggio.co/storage/products/6b24983b89a74_1797560379.webp", "https://api.treggio.co/storage/products/6b2498804dcc9_1797560448.webp"], "colores": [{"name": "Negro", "hex": "#000000"}, {"name": "Gris", "hex": "#808080"}, {"name": "Beige", "hex": "#E8DCC4"}, {"name": "Barbie", "hex": "#ff8fea"}, {"name": "Blanco", "hex": "#ffffff"}, {"name": "Rojo", "hex": "#ff0000"}, {"name": "Lila", "hex": "#d699ff"}, {"name": "Azul", "hex": "#333aff"}], "tallas": ["S", "M", "L", "XL"]}, {"id": "prod-7", "sku": "JOGGER-H", "titulo": "Jogger Hombre", "categoria": "Jogger Hombres", "segmento": "Hombres", "kind": "inferior", "precio": 49000, "precio_mayor": 32500, "descripcion": "Tela resistente y suave al interior, pretina con cordón ajustable y bolsillos profundos. Comodidad y durabilidad con garantía de confección y reposición rápida.", "imagen": "https://api.treggio.co/storage/products/6b14dc7d03b91_1796529277.webp", "galeria": ["https://api.treggio.co/storage/products/6b14dc7d03b91_1796529277.webp", "https://api.treggio.co/storage/products/6b14dde6f0228_1796529638.webp", "https://api.treggio.co/storage/products/6b14de9786148_1796529815.webp"], "colores": [{"name": "Negro", "hex": "#000000"}, {"name": "Gris", "hex": "#808080"}, {"name": "Beige", "hex": "#E8DCC4"}], "tallas": ["S", "M", "L", "XL"]}, {"id": "prod-8", "sku": "HOODIE-H", "titulo": "Hoodie Hombre", "categoria": "Hoodie Hombres", "segmento": "Hombres", "kind": "superior", "precio": 79900, "precio_mayor": 54900, "descripcion": "Tela gruesa de alto confort, capota doble forrada y bolsillo canguro reforzado. Prenda de alto valor con producción estable y precios competitivos por volumen.", "imagen": "https://api.treggio.co/storage/products/6b130a4226ea4_1796409922.webp", "galeria": ["https://api.treggio.co/storage/products/6b130a4226ea4_1796409922.webp", "https://api.treggio.co/storage/products/6b130a21ab403_1796409889.webp", "https://api.treggio.co/storage/products/6b130a222508c_1796409890.webp", "https://api.treggio.co/storage/products/6b130a229a15d_1796409890.webp", "https://api.treggio.co/storage/products/6b130a2305e4b_1796409891.webp"], "colores": [{"name": "Blanco", "hex": "#FFFFFF"}, {"name": "Rojo", "hex": "#E11D2A"}, {"name": "Negro", "hex": "#000000"}, {"name": "Marron", "hex": "#4d2a0a"}, {"name": "Azul Rey", "hex": "#160a71"}], "tallas": ["S", "M", "L", "XL"]}, {"id": "prod-9", "sku": "JOGGER-D", "titulo": "Jogger Dama", "categoria": "Jogger Damas", "segmento": "Damas", "kind": "inferior", "precio": 44900, "precio_mayor": 33000, "descripcion": "💕 Horma estilizada que no se motosea, cintura elástica cómoda y bota ajustada. Prenda versátil de rápida salida con la calidad y cumplimiento de tu aliado mayorista.✨👖🌸", "imagen": "https://api.treggio.co/storage/products/6b2407a6960a2_1797523366.webp", "galeria": ["https://api.treggio.co/storage/products/6b2407a6960a2_1797523366.webp", "https://api.treggio.co/storage/products/6b1401e02b215_1796473312.webp", "https://api.treggio.co/storage/products/6b1401e107feb_1796473313.webp", "https://api.treggio.co/storage/products/6b1401e15ca77_1796473313.webp", "https://api.treggio.co/storage/products/6b2407a046d2a_1797523360.webp", "https://api.treggio.co/storage/products/6b2407a125d3b_1797523361.webp", "https://api.treggio.co/storage/products/6b2407a19132b_1797523361.webp", "https://api.treggio.co/storage/products/6b2407a1f2a52_1797523361.webp"], "colores": [{"name": "Gris", "hex": "#808080"}, {"name": "Beige", "hex": "#E8DCC4"}, {"name": "Negro", "hex": "#000000"}, {"name": "Gris Claro", "hex": "#d6d6d6"}, {"name": "Rosa", "hex": "#ff99f1"}, {"name": "Lila", "hex": "#eca8ff"}, {"name": "Rojo", "hex": "#ff1a1a"}, {"name": "Azul Oscuro", "hex": "#16277e"}], "tallas": ["S", "M", "L", "XL"]}, {"id": "prod-10", "sku": "HOODIE-DAMA", "titulo": "Hoodie Dama", "categoria": "Hoodie Damas", "segmento": "Damas", "kind": "superior", "precio": 79000, "precio_mayor": 49900, "descripcion": "💖Diseño moderno con capota estructurada, suavidad superior y costuras reforzadas. Impulsa tus ventas con el respaldo de un proveedor serio y cumplido.🧸💕", "imagen": "https://api.treggio.co/storage/products/6b1f419d3bbd4_1797210525.webp", "galeria": ["https://api.treggio.co/storage/products/6b1f419d3bbd4_1797210525.webp", "https://api.treggio.co/storage/products/6b1f41987cdb6_1797210520.webp", "https://api.treggio.co/storage/products/6b1f4198dbd2b_1797210520.webp", "https://api.treggio.co/storage/products/6b1f419963b82_1797210521.webp", "https://api.treggio.co/storage/products/6b1f4199c5f07_1797210521.webp", "https://api.treggio.co/storage/products/6b1f419a2c2dc_1797210522.webp", "https://api.treggio.co/storage/products/6b1f419a8cf4b_1797210522.webp", "https://api.treggio.co/storage/products/6b240c346b9ec_1797524532.webp", "https://api.treggio.co/storage/products/6b240c34be997_1797524532.webp", "https://api.treggio.co/storage/products/6b240c351ae13_1797524533.webp"], "colores": [{"name": "Blanco", "hex": "#FFFFFF"}, {"name": "Rojo", "hex": "#E11D2A"}, {"name": "Negro", "hex": "#000000"}, {"name": "Gris", "hex": "#9ca3af"}, {"name": "Beige", "hex": "#E8DCC4"}, {"name": "Marron", "hex": "#4d2a0a"}, {"name": "Rosa", "hex": "#fdb9eb"}, {"name": "Lavanda", "hex": "#B9A6E6"}, {"name": "Gris Raton", "hex": "#8c8c8c"}, {"name": "Rosa Cereza", "hex": "#de3163"}], "tallas": ["S", "M", "L", "XL"]}, {"id": "prod-11", "sku": "BUZO-CUELLO-REDONDO-DAMA", "titulo": "Buzo Cuello Redondo Dama", "categoria": "Buzo Damas", "segmento": "Damas", "kind": "superior", "precio": 69900, "precio_mayor": 41000, "descripcion": "✨Prenda abrigada, suave y de caída favorecedora con terminaciones acanaladas resistentes. Calidad uniforme en cada lote para fidelizar a tus clientas.💕🌸", "imagen": "https://api.treggio.co/storage/products/6b240ab74b410_1797524151.webp", "galeria": ["https://api.treggio.co/storage/products/6b240ab74b410_1797524151.webp", "https://api.treggio.co/storage/products/6b240a8b10645_1797524107.webp", "https://api.treggio.co/storage/products/6b240a8b73b61_1797524107.webp", "https://api.treggio.co/storage/products/6b240a8bd4989_1797524107.webp", "https://api.treggio.co/storage/products/6b240a8c55db3_1797524108.webp", "https://api.treggio.co/storage/products/6b240a8cdff91_1797524108.webp", "https://api.treggio.co/storage/products/6b240a8d4a2d5_1797524109.webp", "https://api.treggio.co/storage/products/6b240a8da566e_1797524109.webp", "https://api.treggio.co/storage/products/6b240a8e0fca1_1797524110.webp", "https://api.treggio.co/storage/products/6b240a8e7bd6e_1797524110.webp", "https://api.treggio.co/storage/products/6b240a8ede952_1797524110.webp"], "colores": [{"name": "Blanco", "hex": "#FFFFFF"}, {"name": "Rojo", "hex": "#E11D2A"}, {"name": "Negro", "hex": "#000000"}, {"name": "Beige", "hex": "#E8DCC4"}, {"name": "Marron", "hex": "#4d2a0a"}, {"name": "Azul Rey", "hex": "#160a71"}, {"name": "Rosa", "hex": "#ff2ec7"}, {"name": "Lavanda", "hex": "#7438ff"}, {"name": "Gris Raton", "hex": "#cfcfcf"}, {"name": "Vinotinto", "hex": "#740101"}, {"name": "Gris Oscuro", "hex": "#737373"}], "tallas": ["S", "M", "L", "XL"]}, {"id": "prod-12", "sku": "CAMISETA-ESSENCIAL-OVERSIZE", "titulo": "Bluzon Dama", "categoria": "Bluzon Damas", "segmento": "Damas", "kind": "camiseta", "precio": 25000, "precio_mayor": 17500, "descripcion": "Silueta relajada y moderna en tela suave que conserva su estructura lavado tras lavado. Surte tu tienda con prendas en tendencia y el respaldo de un proveedor directo.", "imagen": "https://api.treggio.co/storage/products/6b2403efb01be_1797522415.webp", "galeria": ["https://api.treggio.co/storage/products/6b2403efb01be_1797522415.webp", "https://api.treggio.co/storage/products/6b2403e7ae33e_1797522407.webp", "https://api.treggio.co/storage/products/6b2403e82057b_1797522408.webp", "https://api.treggio.co/storage/products/6b2403e87cddd_1797522408.webp", "https://api.treggio.co/storage/products/6b2403e8ddba0_1797522408.webp", "https://api.treggio.co/storage/products/6b2403e94d469_1797522409.webp", "https://api.treggio.co/storage/products/6b2403e9b44b1_1797522409.webp", "https://api.treggio.co/storage/products/6b2403ea1bd6f_1797522410.webp"], "colores": [{"name": "Blanco", "hex": "#FFFFFF"}, {"name": "Rojo", "hex": "#E11D2A"}, {"name": "Negro", "hex": "#000000"}, {"name": "Azul Rey", "hex": "#160a71"}, {"name": "Rosa", "hex": "#fdb9eb"}, {"name": "Lavanda", "hex": "#B9A6E6"}, {"name": "Gris Raton", "hex": "#cfcfcf"}], "tallas": ["S", "M", "L", "XL"]}, {"id": "prod-13", "sku": "CAMISETA-ESSENCIAL-HOMBRE", "titulo": "Camiseta Essencial Hombre", "categoria": "Camiseta Essencial Hombres", "segmento": "Hombres", "kind": "camiseta", "precio": 25000, "precio_mayor": 17500, "descripcion": "Algodón suave de excelente gramaje, cuello reforzado y corte clásico que no se deforma. Alta rotación asegurada con el respaldo y stock continuo de tu proveedor de confianza.", "imagen": "https://api.treggio.co/storage/products/6b130bfde1a94_1796410365.webp", "galeria": ["https://api.treggio.co/storage/products/6b130bfde1a94_1796410365.webp", "https://api.treggio.co/storage/products/6b11ad4009454_1796320576.webp", "https://api.treggio.co/storage/products/6b11ad407617c_1796320576.webp", "https://api.treggio.co/storage/products/6b11ad41508a2_1796320577.webp", "https://api.treggio.co/storage/products/6b11ae3c38b27_1796320828.webp", "https://api.treggio.co/storage/products/6b11afacbd6d5_1796321196.webp", "https://api.treggio.co/storage/products/6b11b05e05c83_1796321374.webp", "https://api.treggio.co/storage/products/6b11b2cfe9632_1796321999.webp", "https://api.treggio.co/storage/products/6b130bfd1a5aa_1796410365.webp"], "colores": [{"name": "Blanco", "hex": "#FFFFFF"}, {"name": "Beige", "hex": "#E8DCC4"}, {"name": "Verde Oscuro", "hex": "#073b18"}, {"name": "Vinot", "hex": "#6D1A2A"}, {"name": "Negro", "hex": "#000000"}, {"name": "Gris Oscuro", "hex": "#4D4D4D"}, {"name": "Rojo", "hex": "#E11D2A"}, {"name": "Azul Oscuro", "hex": "#123B80"}, {"name": "Chocolate", "hex": "#4A2C1A"}], "tallas": ["S", "M", "L", "XL"]}, {"id": "prod-14", "sku": "CAMISETA-ESSENCIAL-HOMBRE-PACK-X-3", "titulo": "Buzo Cuello Redondo Hombre", "categoria": "Hombres", "segmento": "Hombres", "kind": "superior", "precio": 69900, "precio_mayor": 44900, "descripcion": "Tejido térmico cómodo, cuello y puños en rib que no ceden y acabados limpios. Excelente margen de ganancia con abastecimiento seguro para tu inventario.", "imagen": "https://api.treggio.co/storage/products/6b137cc0e7269_1796439232.webp", "galeria": ["https://api.treggio.co/storage/products/6b137cc0e7269_1796439232.webp", "https://api.treggio.co/storage/products/6b2496a4a3a78_1797559972.webp", "https://api.treggio.co/storage/products/6b2496a549fe2_1797559973.webp", "https://api.treggio.co/storage/products/6b2496a5a9a3c_1797559973.webp", "https://api.treggio.co/storage/products/6b2496a610b0d_1797559974.webp", "https://api.treggio.co/storage/products/6b2496a6701b9_1797559974.webp"], "colores": [{"name": "Blanco", "hex": "#FFFFFF"}, {"name": "Rojo", "hex": "#E11D2A"}, {"name": "Negro", "hex": "#000000"}, {"name": "Gris", "hex": "#808080"}, {"name": "Azul Rey", "hex": "#160a71"}, {"name": "Vinotinto", "hex": "#740101"}], "tallas": ["S", "M", "L", "XL"]}, {"id": "prod-15", "sku": "CAMISETA-ESSENCIAL-AJUSTADA-X6", "titulo": "Camiseta Essencial Ajustada", "categoria": "Camiseta Essencial Ajustada Damas", "segmento": "Damas", "kind": "camiseta", "precio": 23000, "precio_mayor": 15000, "descripcion": "Horma femenina cómoda, tela fresca de tacto suave y costuras resistentes. Una básica indispensable con la calidad garantizada y entrega puntual que tu negocio necesita.", "imagen": "https://api.treggio.co/storage/products/6b11f8d9bd31e_1796339929.webp", "galeria": ["https://api.treggio.co/storage/products/6b11f8d9bd31e_1796339929.webp", "https://api.treggio.co/storage/products/6b11f85ece4bd_1796339806.webp", "https://api.treggio.co/storage/products/6b11f8617c423_1796339809.webp", "https://api.treggio.co/storage/products/6b11f863dc3d2_1796339811.webp", "https://api.treggio.co/storage/products/6b2362a19caa7_1797481121.webp", "https://api.treggio.co/storage/products/6b2362a24098e_1797481122.webp", "https://api.treggio.co/storage/products/6b236354b085a_1797481300.webp", "https://api.treggio.co/storage/products/6b23635920927_1797481305.webp", "https://api.treggio.co/storage/products/6b2363707922a_1797481328.webp"], "colores": [{"name": "Blanco", "hex": "#FFFFFF"}, {"name": "Rojo", "hex": "#E11D2A"}, {"name": "Negro", "hex": "#000000"}, {"name": "Gris", "hex": "#808080"}, {"name": "Beige", "hex": "#E8DCC4"}, {"name": "Marron", "hex": "#4d2a0a"}, {"name": "Azul Rey", "hex": "#160a71"}, {"name": "Rosa", "hex": "#fdb9eb"}, {"name": "Lavanda", "hex": "#B9A6E6"}], "tallas": ["S", "M", "L", "XL"]}, {"id": "prod-16", "sku": "JOGGER-CHOMPA-X3", "titulo": "Jogger + Buzo Hombre", "categoria": "Buzo + Jogger Hombres", "segmento": "Hombres", "kind": "conjunto", "precio": 115000, "precio_mayor": 74900, "descripcion": "Conjunto práctico y moderno pensado para el uso diario y la rápida rotación en tu vitrina. Une buzo de tejido térmico suave con terminaciones en rib de alta resistencia y jogger cómodo de corte limpio con bolsillos funcionales. Abastecimiento seguro y confección impecable de tu proveedor de confianza.", "imagen": "https://api.treggio.co/storage/products/6b1203812e7d7_1796342657.webp", "galeria": ["https://api.treggio.co/storage/products/6b1203812e7d7_1796342657.webp", "https://api.treggio.co/storage/products/6b1203646b9f7_1796342628.webp"], "colores": [{"name": "Blanco", "hex": "#FFFFFF"}, {"name": "Rojo", "hex": "#E11D2A"}, {"name": "Negro", "hex": "#000000"}, {"name": "Gris", "hex": "#808080"}, {"name": "Beige", "hex": "#E8DCC4"}, {"name": "Azul Rey", "hex": "#160a71"}, {"name": "Vinotinto", "hex": "#610f0f"}], "tallas": ["S", "M", "L", "XL"]}];
+    const MIN_WHOLESALE = 6;
 
-    let activeTarget = 'hombre';
+    // UI selection state per product
+    const cardState = {};
+    PRODUCTS.forEach(p => {
+      cardState[p.id] = {
+        color: p.colores[0] ? p.colores[0].name : 'Único',
+        size: p.tallas[0] || 'M'
+      };
+    });
 
-    const state = {
-      hombre: { talla: 'M', color: 'Negro' },
-      mujer: { talla: 'S', color: 'Blanco Hueso' }
-    };
+    let cart = [];
+    let activeCategory = 'todos';
+    let activeSegment = 'todos';
+    let searchQuery = '';
+    let modalProductId = null;
 
-    const colors = [
-      { name: 'Blanco', hex: '#F7F7F5', bg: '#E7E4DC' },
-      { name: 'Negro', hex: '#1B1B1B', bg: '#2C2C2C' },
-      { name: 'Blanco Hueso', hex: '#EAE2D0', bg: '#D6CFC1' },
-      { name: 'Rojo', hex: '#A82626', bg: '#D8CFC9' },
-      { name: 'Azul', hex: '#385C8A', bg: '#CDD3DA' },
-      { name: 'Rosa Pastel', hex: '#E4BFC5', bg: '#E8DCE0' }
-    ];
+    const fmt = (n) => '$' + Math.round(n).toLocaleString('es-CO');
 
-    function renderMiniSwatches() {
-      ['hombre', 'mujer'].forEach(target => {
-        const container = document.getElementById(target === 'hombre' ? 'swatchesHombre' : 'swatchesMujer');
-        container.innerHTML = colors.map(c => {
-          const active = c.name === state[target].color ? 'active' : '';
-          return `<button type="button" class="mini-swatch ${active}" style="background:${c.hex};" title="${c.name}" aria-label="Color ${target}: ${c.name}" onclick="setColor('${target}', '${c.name}')"></button>`;
-        }).join('');
-      });
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 1800);
     }
 
-    function renderColors() {
-      const grid = document.getElementById('colorsGrid');
-      const selectedColor = state[activeTarget].color;
-      grid.innerHTML = colors.map(c => {
-        const active = c.name === selectedColor ? 'active' : '';
+    function getTotalQty() {
+      return cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    function isWholesale() {
+      return getTotalQty() >= MIN_WHOLESALE;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('productGrid');
+      const wholesale = isWholesale();
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === 'todos' || p.kind === activeCategory;
+        const matchSeg = activeSegment === 'todos' || p.segmento === activeSegment;
+        const q = searchQuery.toLowerCase();
+        const matchQ = !q || p.titulo.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q) || p.categoria.toLowerCase().includes(q);
+        return matchCat && matchSeg && matchQ;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-neutral-400 text-sm">No encontramos prendas con ese filtro.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const st = cardState[p.id];
+        const pct = Math.round(((p.precio - p.precio_mayor) / p.precio) * 100);
+        const swatches = p.colores.slice(0, 7).map(c => `
+          <button
+            title="${c.name}"
+            onclick="selectCardColor('${p.id}', '${c.name.replace(/'/g, "\\'")}')"
+            class="w-5 h-5 rounded-full border border-white/25 transition ${st.color === c.name ? 'swatch-active' : ''}"
+            style="background-color: ${c.hex};"
+          ></button>
+        `).join('');
+
+        const extraColors = p.colores.length > 7 ? `<span class="text-[10px] text-neutral-400 self-center">+${p.colores.length - 7}</span>` : '';
+
+        const sizes = p.tallas.map(t => `
+          <button
+            onclick="selectCardSize('${p.id}', '${t}')"
+            class="px-2 py-1 rounded-md text-[11px] font-bold transition ${st.size === t ? 'bg-[#f5f2eb] text-[#0c0c0d]' : 'bg-white/5 text-neutral-300 hover:bg-white/15'}"
+          >${t}</button>
+        `).join('');
+
         return `
-          <button type="button" class="color-card ${active}" onclick="setColor(activeTarget, '${c.name}')">
-            <div class="color-swatch-box" style="background:${c.bg};">
-              <svg class="hoodie-mini" viewBox="0 0 64 64" fill="${c.hex}" stroke="rgba(0,0,0,0.22)" stroke-width="1.5">
-                <path d="M22 14c0-5 20-5 20 0l6 4 10 10-8 8-4-4v22H18V32l-4 4-8-8 10-10 6-4z"/>
-              </svg>
+          <article class="bg-[#161618] border border-white/10 rounded-3xl overflow-hidden flex flex-col hover:border-white/25 transition">
+            <!-- Image -->
+            <div class="relative aspect-[4/5] bg-[#1e1e22] overflow-hidden cursor-pointer" onclick="openModal('${p.id}')">
+              <img src="${p.imagen}" alt="${p.titulo}" loading="lazy" class="w-full h-full object-cover object-top hover:scale-105 transition duration-500" />
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                <span class="bg-black/75 backdrop-blur-sm text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">${p.segmento}</span>
+                <span class="bg-[#e8622a] text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full">-${pct}% x6+</span>
+              </div>
+              <span class="absolute bottom-2.5 right-2.5 bg-black/65 text-white text-[10px] font-semibold px-2.5 py-1 rounded-full">
+                Ver fotos (${p.galeria.length})
+              </span>
             </div>
-            <div class="color-name">${c.name}</div>
-            <div class="color-dot" style="background:${c.hex};"></div>
-          </button>
+
+            <!-- Info -->
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-bold text-sm text-white leading-snug cursor-pointer hover:text-[#ff8c52] transition" onclick="openModal('${p.id}')">
+                    ${p.titulo}
+                  </h3>
+                </div>
+
+                <!-- Prices -->
+                <div class="flex items-baseline gap-2 flex-wrap">
+                  <span class="text-lg font-extrabold ${wholesale ? 'text-emerald-400' : 'text-[#e8622a]'}">${fmt(p.precio_mayor)}</span>
+                  <span class="text-[10px] uppercase tracking-wider text-neutral-400 font-semibold">mayor</span>
+                  <span class="text-xs text-neutral-500 line-through">${fmt(p.precio)}</span>
+                </div>
+
+                <!-- Color Swatches -->
+                <div class="space-y-1">
+                  <div class="text-[11px] text-neutral-400">Color: <span class="text-neutral-200 font-medium">${st.color}</span></div>
+                  <div class="flex flex-wrap gap-1.5 items-center">${swatches}${extraColors}</div>
+                </div>
+
+                <!-- Sizes -->
+                <div class="flex flex-wrap gap-1.5 pt-0.5">${sizes}</div>
+              </div>
+
+              <button
+                onclick="addToCart('${p.id}')"
+                class="w-full bg-[#f5f2eb] hover:bg-[#e8622a] text-[#0c0c0d] hover:text-white font-bold text-xs py-3 rounded-full transition"
+              >
+                + Agregar al carrito
+              </button>
+            </div>
+          </article>
         `;
       }).join('');
     }
 
-    function updateWhatsAppLinks() {
-      const msg =
-        `Hola TANGELO! Quiero pedir el Pack Pareja (2 Conjuntos Deportivos) de $189.900 COP.%0A` +
-        `• Conjunto Hombre: ${state.hombre.color} - Talla ${state.hombre.talla}%0A` +
-        `• Conjunto Mujer: ${state.mujer.color} - Talla ${state.mujer.talla}%0A` +
-        `¿Me confirmas disponibilidad y pago contraentrega?`;
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
-      document.getElementById('waTopBtn').href = url;
-      document.getElementById('waBottomBtn').href = url;
-
-      document.getElementById('labelColorHombre').textContent = state.hombre.color;
-      document.getElementById('labelTallaHombre').textContent = state.hombre.talla;
-      document.getElementById('badgeHombre').textContent = `${state.hombre.color} · ${state.hombre.talla}`;
-
-      document.getElementById('labelColorMujer').textContent = state.mujer.color;
-      document.getElementById('labelTallaMujer').textContent = state.mujer.talla;
-      document.getElementById('badgeMujer').textContent = `${state.mujer.color} · ${state.mujer.talla}`;
-
-      document.getElementById('packSummary').innerHTML =
-        `<strong>Tu Pack:</strong> Hombre en <strong>${state.hombre.color} (${state.hombre.talla})</strong> + Mujer en <strong>${state.mujer.color} (${state.mujer.talla})</strong>`;
+    function selectCardColor(id, color) {
+      cardState[id].color = color;
+      renderCatalog();
     }
 
-    function setActiveTarget(target) {
-      activeTarget = target;
-      document.getElementById('tabHombre').classList.toggle('active', target === 'hombre');
-      document.getElementById('tabMujer').classList.toggle('active', target === 'mujer');
-      renderColors();
+    function selectCardSize(id, size) {
+      cardState[id].size = size;
+      renderCatalog();
     }
 
-    function setTalla(target, val, btn) {
-      state[target].talla = val;
-      btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      updateWhatsAppLinks();
+    function addToCart(id, customColor = null, customSize = null) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const color = customColor || cardState[id].color;
+      const size = customSize || cardState[id].size;
+      const key = `${id}|${color}|${size}`;
+      const existing = cart.find(i => i.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ key, id, color, size, qty: 1 });
+      }
+      updateUI();
+      showToast(`Agregado: ${p.titulo} (${size})`);
     }
 
-    function setColor(target, name) {
-      state[target].color = name;
-      renderMiniSwatches();
-      renderColors();
-      updateWhatsAppLinks();
+    function changeQty(key, delta) {
+      const item = cart.find(i => i.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.key !== key);
+      }
+      updateUI();
     }
 
-    function toggleFaq(btn) {
-      btn.parentElement.classList.toggle('open');
+    function clearCart() {
+      cart = [];
+      updateUI();
+      showToast('Carrito vaciado');
     }
 
-    function toggleMenu() {
-      document.getElementById('drawer').classList.toggle('open');
+    function getSmartComboInfo() {
+      // Pair loose hombre camiseta + jogger hombre -> Jogger + Essencial Hombre (prod-2)
+      const teesH = cart.filter(i => i.id === 'prod-13').reduce((s, i) => s + i.qty, 0);
+      const jogsH = cart.filter(i => i.id === 'prod-7').reduce((s, i) => s + i.qty, 0);
+      const pairsH = Math.min(teesH, jogsH);
+
+      if (pairsH > 0) {
+        const teeP = PRODUCTS.find(p => p.id === 'prod-13');
+        const jogP = PRODUCTS.find(p => p.id === 'prod-7');
+        const setP = PRODUCTS.find(p => p.id === 'prod-2');
+        const separateCost = pairsH * (teeP.precio_mayor + jogP.precio_mayor);
+        const setCost = pairsH * setP.precio_mayor;
+        const savings = separateCost - setCost;
+        if (savings > 0) {
+          return { pairs: pairsH, savings, type: 'H' };
+        }
+      }
+      return null;
     }
 
-    renderMiniSwatches();
-    renderColors();
-    updateWhatsAppLinks();
+    function convertPairsToSets() {
+      const info = getSmartComboInfo();
+      if (!info) return;
+      let toRemoveTee = info.pairs;
+      let toRemoveJog = info.pairs;
+      cart = cart.filter(item => {
+        if (item.id === 'prod-13' && toRemoveTee > 0) {
+          const take = Math.min(item.qty, toRemoveTee);
+          item.qty -= take;
+          toRemoveTee -= take;
+        }
+        if (item.id === 'prod-7' && toRemoveJog > 0) {
+          const take = Math.min(item.qty, toRemoveJog);
+          item.qty -= take;
+          toRemoveJog -= take;
+        }
+        return item.qty > 0;
+      });
+      const key = `prod-2|Negro|M`;
+      const existing = cart.find(i => i.key === key);
+      if (existing) existing.qty += info.pairs;
+      else cart.push({ key, id: 'prod-2', color: 'Negro', size: 'M', qty: info.pairs });
+      updateUI();
+      showToast(`Convertido a ${info.pairs} conjunto(s)`);
+    }
+
+    function updateUI() {
+      const totalQty = getTotalQty();
+      const wholesale = isWholesale();
+      const pct = Math.min(100, Math.round((totalQty / MIN_WHOLESALE) * 100));
+      const remaining = Math.max(0, MIN_WHOLESALE - totalQty);
+
+      // Header count
+      document.getElementById('headerCartCount').textContent = totalQty;
+      document.getElementById('drawerSubTitle').textContent = `${totalQty} ${totalQty === 1 ? 'unidad' : 'unidades'} en carrito`;
+
+      // Progress bars
+      document.getElementById('bannerProgressBar').style.width = pct + '%';
+      document.getElementById('drawerProgressBar').style.width = pct + '%';
+      document.getElementById('bannerQtyLabel').textContent = `${totalQty} / ${MIN_WHOLESALE} unidades`;
+      document.getElementById('drawerProgressPct').textContent = pct + '%';
+
+      if (wholesale) {
+        document.getElementById('bannerStatusText').textContent = '¡Precio mayorista activado! Todo tu pedido tiene tarifa de fábrica.';
+        document.getElementById('bannerTierLabel').textContent = 'Tarifa Mayorista ✓';
+        document.getElementById('bannerTierLabel').className = 'font-bold text-emerald-400';
+        document.getElementById('drawerProgressText').textContent = '¡Tarifa mayorista activada!';
+        document.getElementById('cartTierBadge').textContent = 'Mayorista (6+) ✓';
+        document.getElementById('cartTierBadge').className = 'font-bold text-emerald-400';
+      } else {
+        document.getElementById('bannerStatusText').textContent = `Agrega ${remaining} ${remaining === 1 ? 'unidad' : 'unidades'} más para activar precio mayorista automático.`;
+        document.getElementById('bannerTierLabel').textContent = 'Precio unidad';
+        document.getElementById('bannerTierLabel').className = 'text-neutral-400';
+        document.getElementById('drawerProgressText').textContent = `Faltan ${remaining} uds para precio mayorista`;
+        document.getElementById('cartTierBadge').textContent = 'Precio por unidad';
+        document.getElementById('cartTierBadge').className = 'font-bold text-white';
+      }
+
+      // Smart combo banner
+      const combo = getSmartComboInfo();
+      const alertBox = document.getElementById('smartComboAlert');
+      if (combo) {
+        alertBox.classList.remove('hidden');
+        document.getElementById('smartComboText').textContent =
+          `Tienes ${combo.pairs} camiseta(s) Essencial Hombre y ${combo.pairs} jogger(s) sueltos. Como conjunto Jogger + Essencial te ahorras ${fmt(combo.savings)} en tarifa mayorista.`;
+      } else {
+        alertBox.classList.add('hidden');
+      }
+
+      // Render Cart Items
+      const itemsEl = document.getElementById('cartItems');
+      if (!cart.length) {
+        itemsEl.innerHTML = `<div class="text-center py-12 text-neutral-500 text-sm">Tu carrito está vacío. Agrega 6 unidades mixtas para desbloquear precio mayorista.</div>`;
+        document.getElementById('cartTotal').textContent = '$0';
+        document.getElementById('cartSavingsRow').classList.add('hidden');
+        renderCatalog();
+        return;
+      }
+
+      let total = 0;
+      let totalUnit = 0;
+
+      itemsEl.innerHTML = cart.map(item => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        const unitPrice = wholesale ? p.precio_mayor : p.precio;
+        const lineTotal = unitPrice * item.qty;
+        total += lineTotal;
+        totalUnit += p.precio * item.qty;
+
+        return `
+          <div class="bg-[#1a1a1d] border border-white/10 rounded-2xl p-3 flex gap-3 items-center">
+            <img src="${p.imagen}" alt="${p.titulo}" class="w-16 h-20 object-cover object-top rounded-xl shrink-0 bg-neutral-800" />
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="text-xs font-bold text-white truncate">${p.titulo}</div>
+              <div class="text-[11px] text-neutral-400">${item.color} · Talla ${item.size}</div>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <div class="flex items-center gap-2 bg-black/40 rounded-full px-2 py-0.5 border border-white/10">
+                  <button onclick="changeQty('${item.key}', -1)" class="text-neutral-300 hover:text-white font-bold px-1">−</button>
+                  <span class="text-xs font-bold text-white min-w-[16px] text-center">${item.qty}</span>
+                  <button onclick="changeQty('${item.key}', 1)" class="text-neutral-300 hover:text-white font-bold px-1">+</button>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs font-extrabold ${wholesale ? 'text-emerald-400' : 'text-white'}">${fmt(lineTotal)}</div>
+                  ${wholesale ? `<div class="text-[10px] text-neutral-500 line-through">${fmt(p.precio * item.qty)}</div>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartTotal').textContent = fmt(total);
+      const savings = totalUnit - total;
+      if (wholesale && savings > 0) {
+        document.getElementById('cartSavingsRow').classList.remove('hidden');
+        document.getElementById('cartSavings').textContent = '-' + fmt(savings);
+      } else {
+        document.getElementById('cartSavingsRow').classList.add('hidden');
+      }
+
+      renderCatalog();
+    }
+
+    function copyWhatsAppMessage() {
+      if (!cart.length) {
+        showToast('Agrega al menos 1 producto');
+        return;
+      }
+      const wholesale = isWholesale();
+      const totalQty = getTotalQty();
+      let lines = [`Hola TNGLO, quiero confirmar este pedido (${wholesale ? 'TARIFA MAYORISTA' : 'POR UNIDAD'} · ${totalQty} uds):`, ''];
+      let total = 0;
+      cart.forEach(item => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        const price = wholesale ? p.precio_mayor : p.precio;
+        const sub = price * item.qty;
+        total += sub;
+        lines.push(`• ${item.qty}x ${p.titulo} (${item.color} / ${item.size}) - ${fmt(sub)}`);
+      });
+      lines.push('', `Total estimado: ${fmt(total)}`);
+      const text = lines.join('\n');
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('copyToast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2500);
+      });
+    }
+
+    function loadDemo(type) {
+      cart = [];
+      if (type === 'pair') {
+        cart.push({ key: 'prod-13|Negro|M', id: 'prod-13', color: 'Negro', size: 'M', qty: 3 });
+        cart.push({ key: 'prod-7|Negro|M', id: 'prod-7', color: 'Negro', size: 'M', qty: 3 });
+      } else {
+        cart.push({ key: 'prod-3|Negro|M', id: 'prod-3', color: 'Negro', size: 'M', qty: 2 });
+        cart.push({ key: 'prod-1|Blanco|L', id: 'prod-1', color: 'Blanco', size: 'L', qty: 2 });
+        cart.push({ key: 'prod-5|rosa|S', id: 'prod-5', color: 'rosa', size: 'S', qty: 2 });
+      }
+      updateUI();
+      openCart();
+    }
+
+    // Modal
+    function openModal(id) {
+      modalProductId = id;
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const st = cardState[id];
+      document.getElementById('modalMainImg').src = p.imagen;
+      document.getElementById('modalSeg').textContent = p.segmento;
+      document.getElementById('modalSku').textContent = p.sku;
+      document.getElementById('modalTitle').textContent = p.titulo;
+      document.getElementById('modalDesc').textContent = p.descripcion;
+      document.getElementById('modalMayorPrice').textContent = fmt(p.precio_mayor);
+      document.getElementById('modalUnitPrice').textContent = fmt(p.precio);
+      document.getElementById('modalColorName').textContent = st.color;
+
+      document.getElementById('modalThumbs').innerHTML = p.galeria.map(url => `
+        <img src="${url}" onclick="document.getElementById('modalMainImg').src='${url}'" class="w-14 h-16 object-cover object-top rounded-lg border border-white/15 cursor-pointer hover:border-[#e8622a] shrink-0" />
+      `).join('');
+
+      document.getElementById('modalColors').innerHTML = p.colores.map(c => `
+        <button onclick="cardState['${p.id}'].color='${c.name.replace(/'/g, "\\'")}'; openModal('${p.id}'); renderCatalog();" class="w-6 h-6 rounded-full border border-white/30 ${st.color === c.name ? 'swatch-active' : ''}" style="background-color:${c.hex};" title="${c.name}"></button>
+      `).join('');
+
+      document.getElementById('modalSizes').innerHTML = p.tallas.map(t => `
+        <button onclick="cardState['${p.id}'].size='${t}'; openModal('${p.id}'); renderCatalog();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${st.size === t ? 'bg-[#f5f2eb] text-[#0c0c0d]' : 'bg-white/10 text-white'}">${t}</button>
+      `).join('');
+
+      document.getElementById('modalAddBtn').onclick = () => {
+        addToCart(p.id);
+        closeModal();
+      };
+
+      const modal = document.getElementById('productModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openCart() {
+      const overlay = document.getElementById('cartOverlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeCart() {
+      const overlay = document.getElementById('cartOverlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    // Events
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('heroOpenCart').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    document.getElementById('cartOverlay').addEventListener('click', e => {
+      if (e.target.id === 'cartOverlay') closeCart();
+    });
+    document.getElementById('productModal').addEventListener('click', e => {
+      if (e.target.id === 'productModal') closeModal();
+    });
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
+    document.getElementById('segmentFilter').addEventListener('change', e => {
+      activeSegment = e.target.value;
+      renderCatalog();
+    });
+    document.querySelectorAll('.cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll('.cat-pill').forEach(b => {
+          b.className = 'cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#1a1a1d] text-neutral-300 border border-white/10 hover:border-white/30 transition';
+        });
+        btn.className = 'cat-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#f5f2eb] text-[#0c0c0d] transition';
+        renderCatalog();
+      });
+    });
+
+    // Init
+    updateUI();
   </script>
 </body>
 </html>
